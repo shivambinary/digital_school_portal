@@ -10,6 +10,9 @@ import {
     FaBus,
     FaFileAlt,
     FaBook,
+    FaBolt,
+    FaClock,
+    FaShieldAlt
 } from "react-icons/fa";
 
 function LandingPage() {
@@ -44,13 +47,13 @@ function LandingPage() {
         },
     ];
 
-    const stats = [
-        { value: "500+", label: "Students Managed", icon: <FaUserGraduate /> },
-        { value: "40+", label: "Teachers Connected", icon: <FaChalkboardTeacher /> },
-        { value: "98.4%", label: "Attendance Accuracy", icon: <FaClipboardCheck /> },
-        { value: "1000+", label: "Fee Transactions", icon: <FaMoneyBillWave /> },
-    ];
 
+    const stats = [
+        { value: "1000+", label: "Student Capacity", icon: <FaUserGraduate /> },
+        { value: "50+", label: "Class Sections", icon: <FaSchool /> },
+        { value: "30+", label: "Subject Modules", icon: <FaChalkboardTeacher /> },
+        { value: "100%", label: "Digital Fee Tracking", icon: <FaMoneyBillWave /> },
+    ];
     const features = [
         { title: "Attendance Automation", icon: <FaClipboardCheck /> },
         { title: "Assignment Tracking", icon: <FaBook /> },
@@ -60,10 +63,17 @@ function LandingPage() {
         { title: "Smart Reports", icon: <FaFileAlt /> },
     ];
 
+    const scrollToSection = (id) => {
+        const element = document.getElementById(id);
+        if (element) {
+            element.scrollIntoView({ behavior: "smooth" });
+        }
+    };
+
     return (
-        <div className="min-h-screen bg-[#f5f7fa] text-slate-800">
+        <div className="min-h-screen bg-[#f5f7fa] text-slate-800 scroll-smooth">
             {/* Navbar */}
-            <nav className="flex justify-between items-center px-10 py-6">
+            <nav className="flex justify-between items-center px-10 py-4">
                 <div className="flex items-center gap-3">
                     <div className="w-12 h-12 rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white flex items-center justify-center shadow-md">
                         <FaSchool size={22} />
@@ -75,8 +85,8 @@ function LandingPage() {
                 </div>
 
                 <div className="flex gap-6 items-center">
-                    <a href="#features" className="hover:text-blue-600">Features</a>
-                    <a href="#portals" className="hover:text-blue-600">Portals</a>
+                    <a href="#features" className="hover:text-blue-600 transition">Features</a>
+                    <a href="#portals" className="hover:text-blue-600 transition">Portals</a>
                     <button className="bg-blue-500 text-white px-5 py-2 rounded-xl shadow-md hover:bg-blue-600 transition">
                         Book Demo
                     </button>
@@ -96,7 +106,11 @@ function LandingPage() {
                 </p>
 
                 <div className="mt-10 flex justify-center gap-5">
-                    <button className="bg-blue-500 text-white px-8 py-4 rounded-2xl shadow-md hover:bg-blue-600 transition">
+                    {/* Fixed: Added scroll handler to trigger navigation to #portals */}
+                    <button
+                        onClick={() => scrollToSection("portals")}
+                        className="bg-blue-500 text-white px-8 py-4 rounded-2xl shadow-md hover:bg-blue-600 transition cursor-pointer"
+                    >
                         Explore Platform
                     </button>
 
@@ -107,7 +121,7 @@ function LandingPage() {
             </section>
 
             {/* Stats */}
-            <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 px-10 py-10">
+            <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 px-10 py-1">
                 {stats.map((item, idx) => (
                     <div
                         key={idx}
@@ -149,7 +163,7 @@ function LandingPage() {
                 </div>
             </section>
 
-            {/* Portals */}
+            {/* Portals Target Section */}
             <section id="portals" className="px-10 py-20">
                 <h2 className="text-4xl font-bold text-center mb-14">
                     Explore Portals
